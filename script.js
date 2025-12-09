@@ -15,11 +15,9 @@ console.log(typeof var1);
 console.log(typeof var2);
 console.log(typeof var3);
 var2 = 8;
-
 console.log(typeof var2);
 var2 = true;
 console.log(typeof var2);
-
 //tester la portée de deux variables:
 function testPortee() {
     if (true) {
@@ -28,13 +26,11 @@ function testPortee() {
         console.log("Dans le bloc :");
         console.log("var1 =", testvar); // OK
         console.log("var2 =", testlet); // OK
-    }
+    }}
 
     console.log("En dehors du bloc :");
     console.log("var1 =", testvar); // OK, var1 est accessible
-    //console.log("var2 =", testlet); // erreur:  testlet is not defined
-}
-
+    //console.log("var2 =", testlet); // erreur:  testlet is not define}
 testPortee();
 //Réaffecter une const
 //var3 = true;
@@ -120,3 +116,15 @@ console.log("Notes triées décroissant :", notesDecroissant); // [20,17,12,9,5]
 
 const notesSup10 = notes.filter(note => note >= 10);
 console.log("Notes ≥ 10 :", notesSup10); // [12,17,20]
+
+
+//Partie 3- Asynchronisme et API (1h)
+//Exercice 8 – Promesse simple
+// Fonction qui retourne une promesse qui se résout après ms millisecondes
+const wait = ms => new Promise(res => setTimeout(res, ms));
+
+console.log("Début");
+
+wait(2000).then(() => {
+    console.log("Fin");
+})
